@@ -2,7 +2,6 @@
   :root {
     --navy: #1a2e4a;
     --red: #cc2936;
-    --red-dark: #a81e28;
     --gray-bg: #e8e8e8;
     --gray-mid: #c8c8c8;
     --white: #ffffff;
@@ -10,39 +9,38 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: var(--font); background: #f0f0f0; color: var(--navy); padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-
   header { text-align: center; margin-bottom: 2rem; width: 100%; max-width: 480px; }
   h1 { font-size: 28px; font-weight: 900; color: var(--navy); letter-spacing: -0.5px; margin-bottom: 6px; }
   h1 span { color: var(--red); }
   .subtitle { font-size: 14px; color: #555; font-weight: 600; }
-
-  .game-area { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.5rem; background: var(--white); border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(26,46,74,0.10); width: 100%; max-width: 480px; }
-
-  .box { width: 80px; height: 60px; border: 3px solid var(--gray-mid); border-radius: 10px; background: var(--gray-bg); font-family: var(--font); font-size: 26px; font-weight: 900; text-align: center; color: var(--navy); outline: none; appearance: none; -moz-appearance: textfield; transition: border-color 0.15s, background 0.15s; }
+  .game-area { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 1.5rem; background: var(--white); border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(26,46,74,0.10); width: 100%; max-width: 480px; }
+  .input-row { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+  .input-group { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .box-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
+  .box { width: 100px; height: 60px; border: 3px solid var(--gray-mid); border-radius: 10px; background: var(--gray-bg); font-family: var(--font); font-size: 26px; font-weight: 900; text-align: center; color: var(--navy); outline: none; appearance: none; -moz-appearance: textfield; transition: border-color 0.15s, background 0.15s; }
   .box::-webkit-inner-spin-button, .box::-webkit-outer-spin-button { appearance: none; }
   .box:focus { border-color: var(--navy); background: white; }
   .box.ok { border-color: #3a9e5f; background: #edfaf3; }
   .box.err { border-color: var(--red); background: #fff0f0; }
-
-  .symbol { font-size: 26px; font-weight: 900; color: var(--navy); }
-  .result-display { font-size: 30px; font-weight: 900; min-width: 56px; text-align: center; color: var(--gray-mid); }
-  .result-display.valid { color: #3a9e5f; }
-  .result-display.invalid { color: var(--red); }
-
+  .symbol { font-size: 26px; font-weight: 900; color: var(--navy); padding-bottom: 10px; }
+  .result-row { display: flex; align-items: flex-end; justify-content: center; gap: 24px; border-top: 1.5px solid var(--gray-bg); padding-top: 14px; width: 100%; }
+  .result-group { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .result-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
+  .result-display { font-size: 30px; font-weight: 900; min-width: 80px; min-height: 51px; text-align: center; color: var(--gray-mid); padding: 8px 12px; border-bottom: 3px solid var(--gray-mid); }
+  .result-display.valid { color: #3a9e5f; border-bottom-color: #3a9e5f; }
+  .result-display.invalid { color: var(--red); border-bottom-color: var(--red); }
+  .result-display.remainder-zero { color: #3a9e5f; border-bottom-color: #3a9e5f; }
+  .result-display.remainder-nonzero { color: var(--red); border-bottom-color: var(--red); }
   .progress { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 10px; opacity: 0.6; }
-
   .rules { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 480px; }
-
   .rule { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; padding: 11px 14px; border-radius: 10px; background: var(--white); color: #555; border: 2px solid var(--gray-mid); opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s, border-color 0.2s; }
   .rule.visible { opacity: 1; transform: translateY(0); }
   .rule.rule-pass { background: var(--navy); border-color: var(--navy); color: white; }
-
   .icon { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--gray-mid); flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--gray-bg); }
   .rule-pass .icon { background: var(--red); border-color: var(--red); }
   .icon.pass::after { content: '✓'; font-size: 13px; font-weight: 900; color: white; }
   .rule-num { font-size: 11px; font-weight: 900; color: var(--gray-mid); min-width: 18px; text-align: right; }
   .rule-pass .rule-num { color: rgba(255,255,255,0.5); }
-
   .win-banner { display: none; margin-top: 1.5rem; padding: 1.5rem 2rem; border-radius: 16px; background: var(--navy); color: white; text-align: center; width: 100%; max-width: 480px; animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
   @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .win-banner h2 { font-size: 26px; font-weight: 900; color: var(--red); margin-bottom: 6px; }
@@ -52,49 +50,66 @@
 
 <header>
   <h1>Nightmarish <span>Nellie's</span> Numbers</h1>
-  <p class="subtitle">Satisfy all 20 rules — simultaneously. Good luck.</p>
+  <p class="subtitle">Satisfy all the rules — simultaneously. Good luck.</p>
 </header>
 
 <div class="game-area">
-  <input class="box" id="dividend" type="number" placeholder="?">
-  <span class="symbol">÷</span>
-  <input class="box" id="divisor" type="number" placeholder="?">
-  <span class="symbol">=</span>
-  <div class="result-display" id="result">?</div>
+  <div class="input-row">
+    <div class="input-group">
+      <span class="box-label">Dividend</span>
+      <input class="box" id="dividend" type="number" placeholder="?">
+    </div>
+    <span class="symbol">÷</span>
+    <div class="input-group">
+      <span class="box-label">Divisor</span>
+      <input class="box" id="divisor" type="number" placeholder="?">
+    </div>
+  </div>
+  <div class="result-row">
+    <div class="result-group">
+      <span class="result-label">Quotient</span>
+      <div class="result-display" id="result">?</div>
+    </div>
+    <div class="result-group">
+      <span class="result-label">Remainder</span>
+      <div class="result-display" id="remainder">?</div>
+    </div>
+  </div>
 </div>
 
-<p class="progress">Rules: <span id="prog-revealed">0</span> / 20 &nbsp;·&nbsp; Passing: <span id="prog-passing">0</span></p>
+<p class="progress">Rules</p>
 
 <div class="rules" id="rules-container"></div>
 
 <div class="win-banner" id="win-banner">
   <h2>GENIUS.</h2>
-  <p>Nellie is speechless. All 20 rules satisfied.</p>
+  <p>Nellie is speechless. All 21 rules satisfied.</p>
   <p class="win-expr" id="win-expr"></p>
 </div>
 
 <script>
 const RULES = [
-  { id:'valid', text:'Make a valid division expression (no remainders)', check:(a,b,q)=>b>0&&a>0&&Number.isInteger(q) },
-  { id:'dividend-gt100', text:'The dividend is greater than 100', check:(a,b,q)=>a>100 },
-  { id:'quotient-gt-divisor', text:'The quotient is greater than the divisor', check:(a,b,q)=>q>b },
-  { id:'even-quotient', text:'The quotient is even', check:(a,b,q)=>q%2===0 },
-  { id:'quotient-two-digit', text:'The quotient is a two-digit number', check:(a,b,q)=>q>=10&&q<=99 },
-  { id:'quotient-perfect-square', text:'The quotient is a perfect square', check:(a,b,q)=>{ const s=Math.round(Math.sqrt(q)); return s*s===q; } },
-  { id:'divisor-mult3', text:'The divisor is a multiple of 3', check:(a,b,q)=>b%3===0 },
-  { id:'divisor-gt10', text:'The divisor is greater than 10', check:(a,b,q)=>b>10 },
-  { id:'divisor-two-digit', text:'The divisor is a two-digit number', check:(a,b,q)=>b>=10&&b<=99 },
-  { id:'no-zeros-ones', text:'No digit in the expression is a 0 or a 1', check:(a,b,q)=>!(String(a)+String(b)).split('').some(d=>d==='0'||d==='1') },
-  { id:'five-digits', text:'The expression contains exactly 5 digits in total (dividend + divisor combined)', check:(a,b,q)=>(String(a)+String(b)).length===5 },
-  { id:'no-repeats', text:'No digit appears more than once across the expression', check:(a,b,q)=>{ const d=(String(a)+String(b)).split(''); return new Set(d).size===d.length; } },
-  { id:'digit-sum-gt12', text:'The sum of all digits in the expression is greater than 12', check:(a,b,q)=>(String(a)+String(b)).split('').reduce((s,d)=>s+ +d,0)>12 },
-  { id:'digit-sum-odd', text:'The sum of all digits in the expression is odd', check:(a,b,q)=>(String(a)+String(b)).split('').reduce((s,d)=>s+ +d,0)%2!==0 },
-  { id:'digit-product-gt100', text:'The product of all digits in the expression is greater than 100', check:(a,b,q)=>(String(a)+String(b)).split('').reduce((p,d)=>p* +d,1)>100 },
-  { id:'increasing-digits', text:'The digits of the expression read in strictly increasing order (left to right)', check:(a,b,q)=>{ const d=(String(a)+String(b)).split('').map(Number); return d.every((x,i)=>i===0||x>d[i-1]); } },
-  { id:'consecutive-digits', text:'All digits used are consecutive integers (e.g. 3, 4, 5, 6, 7)', check:(a,b,q)=>{ const d=[...new Set((String(a)+String(b)).split('').map(Number))].sort((x,y)=>x-y); return d.every((x,i)=>i===0||x===d[i-1]+1); } },
-  { id:'digit-sums-match', text:"The sum of the dividend's digits equals the sum of the divisor's digits", check:(a,b,q)=>{ const sa=String(a).split('').reduce((s,d)=>s+ +d,0); const sb=String(b).split('').reduce((s,d)=>s+ +d,0); return sa===sb; } },
-  { id:'dividend-more-digits', text:'The dividend has more digits than the divisor', check:(a,b,q)=>String(a).length>String(b).length },
-  { id:'quotient-digits-in-dividend', text:"Every digit of the quotient appears somewhere in the dividend", check:(a,b,q)=>{ const dd=new Set(String(a).split('')); return String(q).split('').every(d=>dd.has(d)); } }
+  { id:'has-input',        text:'Write a number in as the dividend and as the divisor',                        check:(a,b,q)=>!isNaN(a)&&!isNaN(b)&&a>0&&b>0 },
+  { id:'valid',            text:'Make a division that leaves no remainder',                                check:(a,b,q)=>b>0&&a>0&&Number.isInteger(q) },
+  { id:'dividend-gt100',   text:'The dividend is greater than 100',                                           check:(a,b,q)=>a>100 },
+  { id:'even-quotient',    text:'The quotient is even',                                                       check:(a,b,q)=>q%2===0 },
+  { id:'quotient-2digit',  text:'The quotient is a two-digit number (10–99)',                                  check:(a,b,q)=>q>=10&&q<=99 },
+  { id:'div-odd',          text:'The divisor is odd',                                                         check:(a,b,q)=>b%2!==0 },
+  { id:'div-gt10',         text:'The divisor is greater than 10',                                             check:(a,b,q)=>b>10 },
+  { id:'no-zeros',         text:'No 0s anywhere in the expression',                                           check:(a,b,q)=>!(String(a)+String(b)).includes('0') },
+  { id:'div-mult3',        text:'The divisor is a multiple of 3',                                             check:(a,b,q)=>b%3===0 },
+  { id:'sum-gt15',         text:'The sum of all digits is greater than 15',                                   check:(a,b,q)=>(String(a)+String(b)).split('').reduce((s,d)=>s+ +d,0)>15 },
+  { id:'prod-gt100',       text:'The product of all digits is greater than 100',                              check:(a,b,q)=>(String(a)+String(b)).split('').reduce((p,d)=>p* +d,1)>100 },
+  { id:'sum-odd',          text:'The sum of all digits is odd',                                               check:(a,b,q)=>(String(a)+String(b)).split('').reduce((s,d)=>s+ +d,0)%2!==0 },
+  { id:'div-mult12',       text:'The dividend is a multiple of 12',                                           check:(a,b,q)=>a%12===0 },
+  { id:'no-ones',          text:'No 1s anywhere in the expression',                                           check:(a,b,q)=>!(String(a)+String(b)).includes('1') },
+  { id:'div-digit-sum-even',text:'The digits of the divisor sum to an even number',                           check:(a,b,q)=>String(b).split('').reduce((t,d)=>t+ +d,0)%2===0 },
+  { id:'dividend-has-6',   text:'The dividend includes the digit 6',                                          check:(a,b,q)=>String(a).includes('6') },
+  { id:'dividend-no-rep',  text:'The dividend has no repeated digits',                                        check:(a,b,q)=>{ const d=String(a).split(''); return new Set(d).size===d.length; } },
+  { id:'divisor-lt100',    text:'The divisor is less than 100',                                               check:(a,b,q)=>b<100 },
+  { id:'no-repeats',       text:'No digit is repeated anywhere in the expression',                            check:(a,b,q)=>{ const d=(String(a)+String(b)).split(''); return new Set(d).size===d.length; } },
+  { id:'div-ascending',    text:'The digits of the divisor are in ascending order',                           check:(a,b,q)=>{ const d=String(b).split('').map(Number); return d.every((x,i)=>i===0||x>d[i-1]); } },
+  { id:'six-consecutive',  text:'All digits in the dividend and divisor combined form 6 consecutive numbers', check:(a,b,q)=>{ const d=[...new Set((String(a)+String(b)).split('').map(Number))].sort((x,y)=>x-y); return d.length===6&&d.every((x,i)=>i===0||x===d[i-1]+1); } }
 ];
 
 let maxRevealed = 0;
@@ -103,11 +118,10 @@ function renderRules(results) {
   const container = document.getElementById('rules-container');
   while (container.children.length < maxRevealed) {
     const i = container.children.length;
-    const rule = RULES[i];
     const div = document.createElement('div');
     div.className = 'rule';
-    div.id = 'rule-' + rule.id;
-    div.innerHTML = `<span class="rule-num">${i+1}</span><div class="icon" id="icon-${rule.id}"></div><span>${rule.text}</span>`;
+    div.id = 'rule-' + RULES[i].id;
+    div.innerHTML = `<span class="rule-num">${i+1}</span><div class="icon" id="icon-${RULES[i].id}"></div><span>${RULES[i].text}</span>`;
     container.appendChild(div);
     requestAnimationFrame(() => div.classList.add('visible'));
   }
@@ -128,8 +142,18 @@ function update() {
   const hasInput = !isNaN(a) && !isNaN(b) && b > 0 && a > 0;
 
   const resultEl = document.getElementById('result');
-  if (!hasInput) { resultEl.textContent = '?'; resultEl.className = 'result-display'; }
-  else { const ok = Number.isInteger(q); resultEl.textContent = ok ? q : '✗'; resultEl.className = 'result-display ' + (ok ? 'valid' : 'invalid'); }
+  const remEl = document.getElementById('remainder');
+  if (!hasInput) {
+    resultEl.textContent = ''; resultEl.className = 'result-display';
+    remEl.textContent = ''; remEl.className = 'result-display';
+  } else {
+    const quotient = Math.floor(a / b);
+    const remainder = a % b;
+    resultEl.textContent = quotient;
+    resultEl.className = 'result-display ' + (Number.isInteger(q) ? 'valid' : 'invalid');
+    remEl.textContent = remainder;
+    remEl.className = 'result-display ' + (remainder === 0 ? 'remainder-zero' : 'remainder-nonzero');
+  }
 
   const results = RULES.map(r => hasInput ? r.check(a, b, q) : false);
 
